@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Mail, Eye, EyeOff, GraduationCap } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, GraduationCap } from 'react';
 
 const Login = ({ onLogin }) => {
   const [formData, setFormData] = useState({
@@ -20,8 +20,8 @@ const Login = ({ onLogin }) => {
     
     if (!formData.password) {
       newErrors.password = 'Password is required';
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
+    } else if (formData.password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters';
     }
     
     setErrors(newErrors);
@@ -112,7 +112,6 @@ const Login = ({ onLogin }) => {
             )}
           </div>
 
-          
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Password
@@ -131,7 +130,7 @@ const Login = ({ onLogin }) => {
               />
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPassword(showPassword)}
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
